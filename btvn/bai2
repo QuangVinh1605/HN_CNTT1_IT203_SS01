@@ -1,0 +1,4 @@
+Vấn đề nằm ở chỗ Singleton Bean không nên chứa trạng thái (stateful) của một phiên làm việc riêng lẻ.
+Dùng chung bộ nhớ: Khi máy 01 bắt đầu chơi và gọi addTime(10), giá trị playTime trong Bean Singleton tăng lên 10.
+Xung đột dữ liệu: Vì máy 02 cũng đang truy cập vào cùng một Bean Singleton đó, nó sẽ nhìn thấy giá trị playTime là 10. Nếu máy 02 tiếp tục gọi addTime(5), tổng playTime lúc này là 15 và cả hai máy đều dùng chung con số này.
+Hệ quả: Mọi hành động cộng/trừ giờ trên bất kỳ máy trạm nào cũng đều tác động lên một biến duy nhất. Điều này giải thích tại sao máy 02 bị trừ tiền dù không phải là máy thực hiện nạp giờ.

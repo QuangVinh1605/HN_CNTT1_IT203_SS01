@@ -1,0 +1,7 @@
+Khi dùng từ khóa new InternalPaymentGateway(), lớp RechargeService đã bị "dính chặt" vào một implementation cụ thể là InternalPaymentGateway.
+Hậu quả: Nếu sau này bạn muốn đổi sang PaypalGateway hay StripeGateway, bạn buộc phải mở file RechargeService.java ra để sửa code và biên dịch lại toàn bộ.
+
+
+Vi phạm nguyên lý Dependency Inversion (D trong SOLID)
+Nguyên lý này phát biểu: Các module cấp cao không nên phụ thuộc vào các module cấp thấp, cả hai nên phụ thuộc vào abstraction.
+Hậu quả: Ở đây, module cấp cao (RechargeService) đang phụ thuộc trực tiếp vào module cấp thấp (InternalPaymentGateway). Nếu InternalPaymentGateway thay đổi cấu trúc, RechargeService rất dễ bị "văng" lỗi.
